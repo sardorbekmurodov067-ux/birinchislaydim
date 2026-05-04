@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Healthy and Unhealthy Lifestyle</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #1a1a2e;
+    color: #fff;
+    overflow: hidden;
+  }
+  .slide {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: 40px 60px;
+    flex-direction: column;
+    justify-content: center;
+    animation: fadeIn 0.6s ease;
+    overflow-y: auto;
+  }
+  .slide.active { display: flex; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h1 {
+    font-size: 56px;
+    margin-bottom: 30px;
+    background: linear-gradient(90deg, #4ade80, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  h2 {
+    font-size: 44px;
+    margin-bottom: 25px;
+    color: #4ade80;
+  }
+  h2.bad { color: #f87171; }
+  ul { font-size: 26px; line-height: 1.8; padding-left: 30px; }
+  li { margin-bottom: 10px; }
+  .content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .text-box { padding: 20px; }
+  img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  }
+  .title-slide {
+    text-align: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  }
+  .title-slide h1 { font-size: 80px; }
+  .title-slide p { font-size: 28px; margin-top: 20px; opacity: 0.8; }
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+  }
+  .card {
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+  }
+  .card.good { border: 3px solid #4ade80; }
+  .card.bad { border: 3px solid #f87171; }
+  .card h3 { font-size: 32px; margin-bottom: 15px; }
+  .card.good h3 { color: #4ade80; }
+  .card.bad h3 { color: #f87171; }
+  .card ul { font-size: 22px; }
+  .nav {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    display: flex;
+    gap: 10px;
+    z-index: 999;
+  }
+  .nav button {
+    background: #4ade80;
+    color: #000;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+    -webkit-tap-highlight-color: rgba(0,0,0,0.2);
+    touch-action: manipulation;
+  }
+  .nav button:hover { background: #22c55e; }
+  .counter {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    font-size: 18px;
+    opacity: 0.7;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: transform 0.3s;
+  }
+  .gallery img:hover { transform: scale(1.05); }
+  .emoji { font-size: 100px; text-align: center; margin: 20px 0; }
+  .quote {
+    font-size: 36px;
+    font-style: italic;
+    text-align: center;
+    line-height: 1.5;
+    color: #22d3ee;
+  }
+
+  @media (max-width: 768px) {
+    .slide { padding: 60px 20px 90px; }
+    h1 { font-size: 32px; margin-bottom: 18px; }
+    h2 { font-size: 26px; margin-bottom: 15px; }
+    ul { font-size: 17px; line-height: 1.6; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .content {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .text-box { padding: 0; }
+    img { height: 200px; border-radius: 14px; }
+    .title-slide h1 { font-size: 38px; }
+    .title-slide p { font-size: 18px; margin-top: 12px; }
+    .emoji { font-size: 50px; margin: 14px 0; }
+    .quote { font-size: 20px; }
+    .compare {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .card { padding: 18px; }
+    .card h3 { font-size: 22px; }
+    .card ul { font-size: 16px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery img { height: 130px; border-radius: 10px; }
+    .nav {
+      bottom: 0; right: 0; left: 0;
+      gap: 0;
+      padding: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      justify-content: space-between;
+    }
+    .nav button {
+      flex: 1;
+      margin: 0 4px;
+      padding: 14px 0;
+      font-size: 16px;
+      border-radius: 12px;
+    }
+    .counter {
+      bottom: auto; top: 12px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      background: rgba(0,0,0,0.5);
+      padding: 4px 12px;
+      border-radius: 20px;
+      z-index: 50;
+    }
+  }
+
+  @media (max-width: 768px) and (orientation: landscape) {
+    .slide { padding: 30px 30px 70px; }
+    .content { grid-template-columns: 1fr 1fr; gap: 20px; }
+    img { height: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1: Title -->
+<div class="slide title-slide active">
+  <h1>Healthy & Unhealthy Lifestyle</h1>
+  <p>Sog'lom va nosog'lom turmush tarzi</p>
+  <div class="emoji">🍎 🏃 💪 vs 🍔 🚬 😴</div>
+</div>
+
+<!-- 2: What is lifestyle -->
+<div class="slide">
+  <div class="content">
+    <div class="text-box">
+      <h1>What is Lifestyle?</h1>
+      <ul>
+        <li>Daily habits and behaviors</li>
+        <li>Food, exercise, sleep, stress</li>
+        <li>Affects physical & mental health</li>
+        <li>Choices we make every day</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800" alt="Lifestyle">
+  </div>
+</div>
+
+<!-- 3: Healthy habits -->
+<div class="slide">
+  <div class="content">
+    <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=800" alt="Healthy food">
+    <div class="text-box">
+      <h2>✅ Healthy Habits</h2>
+      <ul>
+        <li>🥗 Balanced nutrition</li>
+        <li>💧 Drinking enough water</li>
+        <li>😴 7–9 hours of sleep</li>
+        <li>🧘 Stress management</li>
+        <li>🚭 No smoking or alcohol</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 4: Exercise -->
+<div class="slide">
+  <div class="content">
+    <div class="text-box">
+      <h2>🏃 Physical Activity</h2>
+      <ul>
+        <li>30 minutes daily exercise</li>
+        <li>Walking, running, cycling</li>
+        <li>Strengthens heart & muscles</li>
+        <li>Improves mood & energy</li>
+        <li>Reduces disease risk</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800" alt="Exercise">
+  </div>
+</div>
+
+<!-- 5: Unhealthy habits -->
+<div class="slide">
+  <div class="content">
+    <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=800" alt="Junk food">
+    <div class="text-box">
+      <h2 class="bad">❌ Unhealthy Habits</h2>
+      <ul>
+        <li>🍔 Fast food & sugar</li>
+        <li>🚬 Smoking</li>
+        <li>🍺 Excessive alcohol</li>
+        <li>📱 Too much screen time</li>
+        <li>😴 Lack of sleep</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 6: Consequences -->
+<div class="slide">
+  <div class="content">
+    <div class="text-box">
+      <h2 class="bad">⚠️ Consequences</h2>
+      <ul>
+        <li>Obesity & diabetes</li>
+        <li>Heart disease</li>
+        <li>Depression & anxiety</li>
+        <li>Weak immune system</li>
+        <li>Shorter lifespan</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=800" alt="Health risk">
+  </div>
+</div>
+
+<!-- 7: Compare -->
+<div class="slide">
+  <h1>Healthy vs Unhealthy</h1>
+  <div class="compare">
+    <div class="card good">
+      <h3>✅ Healthy</h3>
+      <ul>
+        <li>Fruits & vegetables</li>
+        <li>Regular exercise</li>
+        <li>Good sleep</li>
+        <li>Positive mindset</li>
+        <li>Strong body</li>
+      </ul>
+    </div>
+    <div class="card bad">
+      <h3>❌ Unhealthy</h3>
+      <ul>
+        <li>Junk food</li>
+        <li>No exercise</li>
+        <li>Poor sleep</li>
+        <li>Stress & smoking</li>
+        <li>Weak body</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 8: Gallery -->
+<div class="slide">
+  <h1>📸 Healthy Life Gallery</h1>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="Yoga">
+    <img src="https://images.unsplash.com/photo-1540206395-68808572332f?w=600" alt="Salad">
+    <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600" alt="Running">
+    <img src="https://images.unsplash.com/photo-1550345332-09e3ac987658?w=600" alt="Water">
+    <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=600" alt="Sleep">
+    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600" alt="Cycling">
+  </div>
+</div>
+
+<!-- 9: Tips -->
+<div class="slide">
+  <div class="content">
+    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800" alt="Healthy tips">
+    <div class="text-box">
+      <h2>💡 Top Tips</h2>
+      <ul>
+        <li>Start small — change one habit</li>
+        <li>Eat breakfast every day</li>
+        <li>Walk 10,000 steps</li>
+        <li>Limit sugar & salt</li>
+        <li>Spend time outdoors</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 10: Conclusion -->
+<div class="slide title-slide">
+  <h1>Your Health = Your Wealth</h1>
+  <div class="emoji">💚 🌱 ✨</div>
+  <p class="quote">"Take care of your body.<br>It's the only place you have to live."</p>
+  <p style="margin-top:40px">— Jim Rohn</p>
+</div>
+
+<div class="counter"><span id="cur">1</span> / 10</div>
+<div class="nav">
+  <button onclick="prev()">◀ Prev</button>
+  <button onclick="next()">Next ▶</button>
+</div>
+
+<script>
+  let i = 0;
+  const slides = document.querySelectorAll('.slide');
+  const cur = document.getElementById('cur');
+  function show(n) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[n].classList.add('active');
+    cur.textContent = n + 1;
+  }
+  function next() { i = (i + 1) % slides.length; show(i); }
+  function prev() { i = (i - 1 + slides.length) % slides.length; show(i); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') next();
+    if (e.key === 'ArrowLeft') prev();
+  });
+
+  let tx = 0, ty = 0, tt = 0;
+  document.addEventListener('touchstart', e => {
+    tx = e.changedTouches[0].screenX;
+    ty = e.changedTouches[0].screenY;
+    tt = Date.now();
+  }, {passive: true});
+  document.addEventListener('touchend', e => {
+    if (e.target.closest('.nav') || e.target.closest('iframe')) return;
+    const dx = e.changedTouches[0].screenX - tx;
+    const dy = e.changedTouches[0].screenY - ty;
+    const dt = Date.now() - tt;
+    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) next(); else prev();
+      return;
+    }
+    if (dt < 300 && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+      const w = window.innerWidth;
+      const x = e.changedTouches[0].screenX;
+      if (x > w * 0.7) next();
+      else if (x < w * 0.3) prev();
+    }
+  }, {passive: true});
+</script>
+</body>
+</html>

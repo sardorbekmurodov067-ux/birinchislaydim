@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Gravitatsiya maydoni — Prezentatsiya</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #1a1a2e;
+    color: #fff;
+  }
+  .slide {
+    width: 100vw;
+    min-height: 100vh;
+    padding: 50px 80px;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 4px solid #533483;
+  }
+  .slide h1 {
+    font-size: 56px;
+    color: #f9b248;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  }
+  .slide h2 {
+    font-size: 42px;
+    color: #f9b248;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #533483;
+    padding-bottom: 10px;
+  }
+  .slide p, .slide li {
+    font-size: 24px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  ul { padding-left: 40px; }
+  .formula {
+    background: #16213e;
+    border-left: 6px solid #f9b248;
+    padding: 20px 30px;
+    margin: 20px 0;
+    font-size: 30px;
+    font-family: 'Cambria Math', serif;
+    border-radius: 4px;
+  }
+  .center { text-align: center; }
+  .two-col {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+  .col { flex: 1; }
+  .img-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .title-slide {
+    background: radial-gradient(circle at center, #533483 0%, #1a1a2e 70%);
+    text-align: center;
+    align-items: center;
+  }
+  .title-slide h1 {
+    font-size: 78px;
+    margin-bottom: 40px;
+  }
+  .subtitle { font-size: 32px; color: #aaa; margin-top: 30px; }
+  .footer {
+    margin-top: 40px;
+    font-size: 18px;
+    color: #888;
+    text-align: right;
+  }
+  @media print {
+    .slide { min-height: 95vh; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Slayd 1: Sarlavha -->
+<section class="slide title-slide">
+  <h1>GRAVITATSIYA MAYDONI</h1>
+  <div class="subtitle">Fizika — Mexanika bo'limi</div>
+  <div class="img-box" style="background:transparent; box-shadow:none;">
+    <svg viewBox="0 0 600 300" width="100%">
+      <defs>
+        <radialGradient id="earth" cx="40%" cy="40%">
+          <stop offset="0%" stop-color="#6ec1e4"/>
+          <stop offset="70%" stop-color="#1e6091"/>
+          <stop offset="100%" stop-color="#0a2540"/>
+        </radialGradient>
+        <radialGradient id="moon" cx="40%" cy="40%">
+          <stop offset="0%" stop-color="#e8e8e8"/>
+          <stop offset="100%" stop-color="#777"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="200" cy="150" rx="180" ry="40" fill="none" stroke="#f9b248" stroke-width="2" stroke-dasharray="6,4"/>
+      <circle cx="200" cy="150" r="60" fill="url(#earth)"/>
+      <circle cx="370" cy="150" r="20" fill="url(#moon)"/>
+      <text x="200" y="240" text-anchor="middle" fill="#fff" font-size="18">Yer</text>
+      <text x="370" y="195" text-anchor="middle" fill="#fff" font-size="14">Oy</text>
+    </svg>
+  </div>
+</section>
+
+<!-- Slayd 2: Reja -->
+<section class="slide">
+  <h2>Reja</h2>
+  <ul>
+    <li>1. Gravitatsiya tushunchasi</li>
+    <li>2. Butun olam tortishish qonuni</li>
+    <li>3. Gravitatsiya maydoni va uning xususiyatlari</li>
+    <li>4. Maydon kuchlanganligi</li>
+    <li>5. Erkin tushish tezlanishi</li>
+    <li>6. Gravitatsiya potentsiali va potentsial energiya</li>
+    <li>7. Birinchi va ikkinchi kosmik tezliklar</li>
+    <li>8. Amaliy ahamiyati</li>
+  </ul>
+</section>
+
+<!-- Slayd 3: Gravitatsiya tushunchasi -->
+<section class="slide">
+  <h2>1. Gravitatsiya tushunchasi</h2>
+  <p><b>Gravitatsiya</b> — barcha massaga ega bo'lgan jismlarning bir-birini tortish hodisasidir.</p>
+  <p>Bu tabiatdagi to'rtta fundamental kuchlanishlardan biri:</p>
+  <ul>
+    <li>Gravitatsion</li>
+    <li>Elektromagnit</li>
+    <li>Kuchli yadroviy</li>
+    <li>Kuchsiz yadroviy</li>
+  </ul>
+  <p>Gravitatsiya kuchini birinchi marta <b>Isaak Nyuton</b> 1687-yilda matematik tarzda ifodalagan.</p>
+</section>
+
+<!-- Slayd 4: Nyuton qonuni -->
+<section class="slide">
+  <h2>2. Butun olam tortishish qonuni</h2>
+  <p>Ikki nuqtaviy jism bir-birini ularning massalari ko'paytmasiga to'g'ri proportsional, oradagi masofa kvadratiga teskari proportsional kuch bilan tortadi:</p>
+  <div class="formula center">
+    F = G · (m₁ · m₂) / r²
+  </div>
+  <div class="two-col">
+    <div class="col">
+      <ul>
+        <li><b>F</b> — tortishish kuchi (N)</li>
+        <li><b>m₁, m₂</b> — jismlar massasi (kg)</li>
+        <li><b>r</b> — masofa (m)</li>
+        <li><b>G</b> — gravitatsion doimiy</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="formula">G = 6,674 · 10⁻¹¹ N·m²/kg²</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slayd 5: Diagramma — ikki jism o'rtasidagi tortishish -->
+<section class="slide">
+  <h2>Ikki jism o'rtasidagi tortishish</h2>
+  <div class="img-box">
+    <svg viewBox="0 0 700 280" width="100%">
+      <circle cx="120" cy="140" r="50" fill="#1e6091" stroke="#0a2540" stroke-width="2"/>
+      <circle cx="560" cy="140" r="35" fill="#f9b248" stroke="#7a4f00" stroke-width="2"/>
+      <text x="120" y="146" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">m₁</text>
+      <text x="560" y="146" text-anchor="middle" fill="#000" font-size="22" font-weight="bold">m₂</text>
+      <line x1="170" y1="140" x2="525" y2="140" stroke="#333" stroke-width="2" stroke-dasharray="4,4"/>
+      <text x="347" y="130" text-anchor="middle" fill="#000" font-size="22">r</text>
+      <line x1="180" y1="140" x2="240" y2="140" stroke="#d7263d" stroke-width="4" marker-end="url(#arr)"/>
+      <line x1="510" y1="140" x2="450" y2="140" stroke="#d7263d" stroke-width="4" marker-end="url(#arr)"/>
+      <text x="210" y="125" text-anchor="middle" fill="#d7263d" font-size="20" font-weight="bold">F</text>
+      <text x="480" y="125" text-anchor="middle" fill="#d7263d" font-size="20" font-weight="bold">F</text>
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#d7263d"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+  <p class="center">Kuchlar Nyutonning uchinchi qonuniga muvofiq teng va qarama-qarshi yo'nalgan.</p>
+</section>
+
+<!-- Slayd 6: Gravitatsiya maydoni -->
+<section class="slide">
+  <h2>3. Gravitatsiya maydoni</h2>
+  <p><b>Gravitatsiya maydoni</b> — massaga ega bo'lgan jism atrofidagi fazoning xususiyatlari shunday o'zgargan sohasiki, unga kiritilgan boshqa massali jismga tortishish kuchi ta'sir qiladi.</p>
+  <p><b>Xususiyatlari:</b></p>
+  <ul>
+    <li>Materiyaning maxsus shakli hisoblanadi</li>
+    <li>Markaziy va potensial maydon</li>
+    <li>Cheksiz radius bo'ylab ta'sir ko'rsatadi</li>
+    <li>Ekran yordamida to'sib bo'lmaydi</li>
+    <li>Manbasi — har qanday massali jism</li>
+  </ul>
+</section>
+
+<!-- Slayd 7: Maydon chiziqlari -->
+<section class="slide">
+  <h2>Gravitatsiya maydon chiziqlari</h2>
+  <div class="img-box">
+    <svg viewBox="0 0 600 400" width="100%">
+      <circle cx="300" cy="200" r="50" fill="#1e6091" stroke="#0a2540" stroke-width="2"/>
+      <text x="300" y="207" text-anchor="middle" fill="#fff" font-size="22" font-weight="bold">M</text>
+      <!-- Maydon chiziqlari -->
+      <g stroke="#d7263d" stroke-width="2" fill="none" marker-end="url(#arr2)">
+        <line x1="540" y1="200" x2="355" y2="200"/>
+        <line x1="60" y1="200" x2="245" y2="200"/>
+        <line x1="300" y1="40" x2="300" y2="145"/>
+        <line x1="300" y1="360" x2="300" y2="255"/>
+        <line x1="470" y1="60" x2="345" y2="170"/>
+        <line x1="130" y1="60" x2="255" y2="170"/>
+        <line x1="470" y1="340" x2="345" y2="230"/>
+        <line x1="130" y1="340" x2="255" y2="230"/>
+      </g>
+      <defs>
+        <marker id="arr2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#d7263d"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+  <p class="center">Maydon chiziqlari massali jismga radial yo'nalishda kiradi.</p>
+</section>
+
+<!-- Slayd 8: Maydon kuchlanganligi -->
+<section class="slide">
+  <h2>4. Maydon kuchlanganligi</h2>
+  <p>Gravitatsiya maydonining berilgan nuqtasidagi <b>kuchlanganligi</b> — shu nuqtaga qo'yilgan birlik massali jismga ta'sir qiluvchi kuchga teng:</p>
+  <div class="formula center">
+    g = F / m = G · M / r²
+  </div>
+  <ul>
+    <li><b>g</b> — maydon kuchlanganligi (N/kg yoki m/s²)</li>
+    <li><b>M</b> — maydonni hosil qiluvchi jism massasi</li>
+    <li><b>r</b> — maydon markazigacha bo'lgan masofa</li>
+  </ul>
+  <p>Kuchlanganlik — vektor kattalik. U doimo maydon manbaiga yo'nalgan.</p>
+</section>
+
+<!-- Slayd 9: Erkin tushish tezlanishi -->
+<section class="slide">
+  <h2>5. Erkin tushish tezlanishi</h2>
+  <p>Yer sirtida gravitatsiya maydoni kuchlanganligi <b>erkin tushish tezlanishi</b> deyiladi:</p>
+  <div class="formula center">
+    g = G · M<sub>Yer</sub> / R<sub>Yer</sub>² ≈ 9,81 m/s²
+  </div>
+  <p><b>Yer haqidagi ma'lumotlar:</b></p>
+  <ul>
+    <li>Massa: M = 5,97 · 10²⁴ kg</li>
+    <li>Radius: R = 6 371 km</li>
+    <li>g (sirtda) = 9,81 m/s²</li>
+  </ul>
+  <p>Balandlik <b>h</b> da: g = G·M / (R+h)²</p>
+</section>
+
+<!-- Slayd 10: Yer va g -->
+<section class="slide">
+  <h2>g ning balandlik bilan o'zgarishi</h2>
+  <div class="img-box">
+    <svg viewBox="0 0 600 400" width="100%">
+      <!-- Koordinata o'qlari -->
+      <line x1="60" y1="350" x2="560" y2="350" stroke="#000" stroke-width="2" marker-end="url(#a3)"/>
+      <line x1="60" y1="350" x2="60" y2="40" stroke="#000" stroke-width="2" marker-end="url(#a3)"/>
+      <text x="570" y="370" fill="#000" font-size="18">h (km)</text>
+      <text x="20" y="40" fill="#000" font-size="18">g (m/s²)</text>
+      <!-- Egri chiziq -->
+      <path d="M 60 60 Q 200 200, 560 320" stroke="#1e6091" stroke-width="3" fill="none"/>
+      <!-- Nuqtalar -->
+      <circle cx="60" cy="60" r="5" fill="#d7263d"/>
+      <text x="75" y="55" fill="#000" font-size="16">9,81 (sirt)</text>
+      <circle cx="180" cy="160" r="5" fill="#d7263d"/>
+      <text x="195" y="155" fill="#000" font-size="16">8,7 (1000 km)</text>
+      <circle cx="380" cy="270" r="5" fill="#d7263d"/>
+      <text x="395" y="265" fill="#000" font-size="16">5,7 (5000 km)</text>
+      <defs>
+        <marker id="a3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#000"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+  <p class="center">Balandlik oshgan sari g qiymati kamayadi.</p>
+</section>
+
+<!-- Slayd 11: Gravitatsion potensial -->
+<section class="slide">
+  <h2>6. Gravitatsion potensial</h2>
+  <p>Gravitatsiya maydonining <b>potensiali</b> — birlik massali jismning maydondagi potensial energiyasi:</p>
+  <div class="formula center">
+    φ = −G · M / r
+  </div>
+  <p>Massali jismning gravitatsiya maydonidagi <b>potensial energiyasi:</b></p>
+  <div class="formula center">
+    E<sub>p</sub> = −G · M · m / r
+  </div>
+  <p>Manfiy ishora — tortishish kuchi tortuvchi xarakterga ega ekanligini bildiradi. Cheksiz uzoqda E<sub>p</sub> = 0 deb qabul qilinadi.</p>
+</section>
+
+<!-- Slayd 12: Kosmik tezliklar -->
+<section class="slide">
+  <h2>7. Kosmik tezliklar</h2>
+  <div class="two-col">
+    <div class="col">
+      <h3 style="color:#f9b248; font-size:30px; margin-bottom:15px;">I kosmik tezlik</h3>
+      <p>Yer atrofida aylanma orbitada harakatlanish uchun kerakli tezlik:</p>
+      <div class="formula">v₁ = √(g·R) ≈ 7,9 km/s</div>
+    </div>
+    <div class="col">
+      <h3 style="color:#f9b248; font-size:30px; margin-bottom:15px;">II kosmik tezlik</h3>
+      <p>Yer tortish kuchini yengib chiqib ketish tezligi:</p>
+      <div class="formula">v₂ = √(2·g·R) ≈ 11,2 km/s</div>
+    </div>
+  </div>
+  <p style="margin-top:30px;"><b>III kosmik tezlik</b> — Quyosh tortishini yengib, Quyosh sistemasidan chiqib ketish: ≈ 16,7 km/s</p>
+</section>
+
+<!-- Slayd 13: Sun'iy yo'ldosh -->
+<section class="slide">
+  <h2>Sun'iy yo'ldosh orbitasi</h2>
+  <div class="img-box">
+    <svg viewBox="0 0 600 400" width="100%">
+      <defs>
+        <radialGradient id="earth2" cx="40%" cy="40%">
+          <stop offset="0%" stop-color="#6ec1e4"/>
+          <stop offset="70%" stop-color="#1e6091"/>
+          <stop offset="100%" stop-color="#0a2540"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="300" cy="200" rx="220" ry="140" fill="none" stroke="#f9b248" stroke-width="2" stroke-dasharray="6,4"/>
+      <ellipse cx="300" cy="200" rx="180" ry="100" fill="none" stroke="#aaa" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <circle cx="300" cy="200" r="70" fill="url(#earth2)"/>
+      <text x="300" y="207" text-anchor="middle" fill="#fff" font-size="22" font-weight="bold">Yer</text>
+      <!-- Yo'ldoshlar -->
+      <circle cx="520" cy="200" r="10" fill="#d7263d"/>
+      <text x="525" y="180" fill="#000" font-size="14">Yo'ldosh 1</text>
+      <circle cx="480" cy="100" r="8" fill="#533483"/>
+      <text x="490" y="95" fill="#000" font-size="14">Yo'ldosh 2</text>
+      <!-- Tezlik strelka -->
+      <line x1="520" y1="200" x2="520" y2="240" stroke="#000" stroke-width="2" marker-end="url(#a4)"/>
+      <text x="530" y="235" fill="#000" font-size="14">v</text>
+      <defs>
+        <marker id="a4" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#000"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+  <p class="center">Yo'ldoshning markazga intilma tezlanishi gravitatsiya kuchi tomonidan ta'minlanadi.</p>
+</section>
+
+<!-- Slayd 14: Amaliy ahamiyati -->
+<section class="slide">
+  <h2>8. Amaliy ahamiyati</h2>
+  <ul>
+    <li><b>Astronomiya:</b> sayyoralar va galaktikalar harakatini hisoblash</li>
+    <li><b>Kosmonavtika:</b> raketalar uchirish, orbita hisoblari</li>
+    <li><b>GPS tizimlari:</b> aniq joylashuvni aniqlash</li>
+    <li><b>Geologiya:</b> Yer tubidagi konlarni qidirish (gravimetriya)</li>
+    <li><b>Aviatsiya:</b> samolyotlarning balandligini hisoblash</li>
+    <li><b>Biologiya:</b> tirik organizmlarga gravitatsiya ta'siri</li>
+    <li><b>Texnika:</b> binolar, ko'priklar qurilishida og'irlik kuchi hisobi</li>
+  </ul>
+</section>
+
+<!-- Slayd 15: Xulosa -->
+<section class="slide">
+  <h2>Xulosa</h2>
+  <ul>
+    <li>Gravitatsiya — tabiatdagi eng universal kuchdir.</li>
+    <li>Har bir massali jism atrofida gravitatsiya maydoni mavjud.</li>
+    <li>Maydon Nyutonning butun olam tortishish qonuni bilan tavsiflanadi.</li>
+    <li>Maydon kuchlanganligi <b>g = GM/r²</b> formula bilan aniqlanadi.</li>
+    <li>Gravitatsiya kosmik harakat va kundalik hayotning asosidir.</li>
+  </ul>
+  <div class="formula center" style="margin-top:40px;">
+    F = G · m₁m₂ / r²
+  </div>
+</section>
+
+<!-- Slayd 16: Tugadi -->
+<section class="slide title-slide">
+  <h1>E'TIBORINGIZ UCHUN<br>RAHMAT!</h1>
+  <div class="subtitle">Savollar bormi?</div>
+  <div class="img-box" style="background:transparent; box-shadow:none; margin-top:40px;">
+    <svg viewBox="0 0 400 200" width="60%">
+      <defs>
+        <radialGradient id="planet" cx="40%" cy="40%">
+          <stop offset="0%" stop-color="#f9b248"/>
+          <stop offset="100%" stop-color="#7a4f00"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="200" cy="100" rx="60" ry="60" fill="url(#planet)"/>
+      <ellipse cx="200" cy="100" rx="100" ry="20" fill="none" stroke="#fff" stroke-width="3" opacity="0.7"/>
+      <ellipse cx="200" cy="100" rx="120" ry="25" fill="none" stroke="#fff" stroke-width="2" opacity="0.4"/>
+    </svg>
+  </div>
+</section>
+
+</body>
+</html>
